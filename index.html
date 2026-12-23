@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DanceBench · Scaling Expert Evaluation of Generated Dance Videos</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script><script defer src="charts.js"></script><script defer src="app.js"></script>
+<script defer src="judge.js"></script><script defer src="navigation.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#top">
+  <svg viewBox="202 216 507 332" width="50" fill="currentColor" aria-hidden="true">
+    <path d="M455 397C461 386 452 365 443 357Q438 353 432 355L385 370C362 378 340 376 322 383C316 386 312 395 305 400L299 406Q295 407 299 399Q304 390 292 398L277 408Q271 410 276 404L289 393L273 399Q268 399 272 395L309 376C320 370 346 360 363 356C378 353 380 356 410 341C425 331 435 326 446 326Q462 325 458 310Q448 310 442 301C423 309 416 280 434 277C434 256 469 244 480 263Q482 265 489 265Q493 265 491 271L497 281Q500 287 494 290C484 294 481 296 484 309Q487 320 495 321C502 312 513 309 520 302L538 284C551 262 565 257 588 232C595 225 616 220 638 218Q644 218 637 222L623 226Q632 225 643 229Q646 234 638 233Q620 229 616 232Q630 237 626 241Q618 238 598 239C591 238 567 274 550 291C530 318 514 328 515 345C516 352 519 358 515 366L500 410Q476 406 455 397Z"/>
+    <path d="M337 411C383 425 418 416 455 399Q477 412 499 414Q511 415 518 422C537 422 548 419 567 422C583 425 602 414 628 409C651 404 665 394 699 399Q713 401 704 408C694 413 683 410 676 418Q668 427 658 421C654 416 653 418 646 420C619 431 598 450 570 449C547 449 528 458 505 460C489 475 461 482 437 476C419 472 418 460 391 455C363 450 341 432 337 411Z"/>
+    <path d="M380 457C401 460 410 464 430 475C408 484 385 493 362 498C338 501 321 513 291 519Q272 524 261 533Q243 544 209 546C203 546 202 539 208 536C217 530 234 525 241 519Q248 509 263 512C291 500 310 478 337 476C352 475 367 467 380 457Z"/>
+    <path fill="var(--bg)" d="M431 464Q462 471 498 452Q470 477 431 464Z"/>
+  </svg>
+  <span>Dance<i>Bench</i></span>
+</a>
+<button id="menu" aria-expanded="false" aria-controls="chapters"><span>Overview</span></button>
+<nav id="chapters" aria-label="Main navigation">
+  <a href="#overview" aria-current="page">Overview</a>
+  <a href="#results">Leaderboard</a>
+  <a href="#explore">Video Gallery</a>
+  <a href="#failures">Failure Modes</a>
+  <a href="#judge">DanceJudge</a>
+</nav>
+<a class="repo" href="https://github.com/XinranSong/DanceBench" target="_blank" rel="noopener">GitHub ↗</a>
+</div><div id="progress" aria-hidden="true"></div></header>
+<main id="top">
+<div class="wrap" data-page id="overview">
+<div class="intro">
+<h1>Dance<i>Bench</i></h1>
+<p>Scaling Expert Evaluation of Generated Dance Videos</p>
+<div class="actions">
+  <a class="button" href="https://github.com/XinranSong/DanceBench" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>GitHub</a>
+  <a class="button" href="#explore"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>Video Gallery</a>
+  <a class="button" id="tryJudge" href="#compare">You Be the Judge</a>
+</div>
+</div>
+<div class="strip" id="strip"></div>
+<div class="stripfoot"><span>Select a genre to open the video gallery</span><button id="motion">Ⅱ &nbsp; Pause motion</button></div>
+<div class="stats"><div>270<small>Videos</small></div><div>9<small>Generators</small></div><div>30<small>Prompts</small></div><div>3,780<small>Expert ratings</small></div><div>7<small>Dimensions</small></div></div>
+<section class="research">
+<div class="index">Research overview</div>
+<h2>What makes a good <i>dance performance?</i></h2>
+<div class="two lead">
+<p>A video can look convincing even when the dancer skips a turn or misses a leap. In <strong>DanceBench</strong>, trained dancers assess how well each performance captures the requested technique, connects movements and conveys expression.</p>
+<p>Can an automated judge learn what dancers look for? <strong>DanceJudge</strong> uses expert feedback to design a team of evaluators. Across the 87 evaluation clips, its pairwise agreement with dancers reached <strong>84.67% for overall dance quality</strong>.</p>
+</div>
+<figure class="diagram overviewFlow" id="fig-overview">
+  <figcaption><div><span>From dancer ratings to an automated judge</span></div>
+    <a href="figures/overview.svg" target="_blank" rel="noopener" aria-label="Open the DanceBench overview at full size">Full size ↗</a>
+  </figcaption>
+  <a class="diagramArt" href="figures/overview.svg" target="_blank" rel="noopener" aria-label="Enlarge the DanceBench overview">
+    <span><img src="figures/overview.svg" alt="DanceBench combines 30 prompts with nine generators. Two trained dancers rate each clip. Expert feedback guides the search for DanceJudge, which scores a new Kling ballet performance on seven dimensions and eight named failures."></span>
+    <span aria-hidden="true"><img src="figures/overview.svg" alt=""></span>
+  </a>
+</figure>
+<div class="duet spotlight">
+  <div>
+    <div class="kicker">Ballet &nbsp; / &nbsp; Kling 3.0</div>
+    <div id="balletVideo"></div>
+    <div class="cues" id="cues" aria-label="Jump to a movement">
+      <button data-time="0.75">0.75 s <b>Turn</b></button>
+      <button data-time="2.46">2.46 s <b>Leap</b></button>
+      <button data-time="4.5">4.50 s <b>Extension</b></button>
+    </div>
+  </div>
+  <div>
+    <div class="kicker">One performance &nbsp; / &nbsp; Seven dimensions</div>
+    <div id="balletScores"></div>
+    <a class="storylink" href="#replay" id="balletReplay">How did the agents score this clip? →</a>
+  </div>
+</div>
+</section>
+</div>
+<section class="wrap" id="compare" data-page hidden>
+<div class="pageTop"><div class="index">You Be the Judge</div></div>
+<h2>Which performance would you <i>choose?</i></h2>
+<p>Two models received the same prompt. Choose A or B to reveal the models and compare your pick with the ratings of two trained dancers.</p>
+<div class="row tools"><strong id="pairLabel"></strong><button id="next" class="button">Next pair →</button></div>
+<p id="pairPrompt" class="prompt"></p>
+<div id="pairs" class="two"></div>
+<div id="reveal" aria-live="polite"></div>
+</section>
+<section class="wrap" id="explore" data-page hidden>
+<div class="pageTop"><div class="index">Video gallery &nbsp; / &nbsp; 270 videos</div></div>
+<h2>One prompt, <i>nine interpretations.</i></h2>
+<p>Filter by genre, difficulty, prompt or generator. Select Ratings under a video to see the dancers’ seven scores and failure flags.</p>
+<div class="filters"><label>Genre<select id="genre"></select></label><label>Difficulty<select id="level"><option value="l1">Easy</option><option value="l2">Medium</option><option value="l3" selected>Hard</option></select></label><label>Prompt<select id="wording"><option value="t1">Concise</option><option value="t2">Detailed</option></select></label><label>Generator<select id="model"></select></label></div>
+<p class="prompt" id="prompt"></p><div class="row tools"><strong id="count"></strong><button class="underline" id="restart">↻ &nbsp; Replay together</button></div>
+<div id="grid"></div>
+<details><summary>Read the expert rubric</summary><p>Two dancers rated each silent clip on a scale from 1 (failed) through 3 (partly successful) to 5 (clearly successful). The scores below each clip are their final means.</p><dl id="rubric"></dl></details>
+<div class="annotation">
+  <div class="index">Expert annotation &nbsp; / &nbsp; Ballet</div>
+  <h3>Where did the <i>leap</i> go?</h3>
+  <div class="duet">
+    <div>
+      <div id="annotationVideo"></div>
+      <p class="caption">The prompt asked for a turn, a one-legged balance and light leaps. LongCat-Video showed only the dancer’s legs. Both dancers recognized ballet, but neither could identify the full sequence.</p>
+      <button id="ratingsClip" class="storylink">Inspect the failure flags ↗</button>
+    </div>
+    <div>
+      <div class="segmented" id="reviewSwitch" role="group" aria-label="Rating stage">
+        <button data-stage="initial">First impressions</button>
+        <button data-stage="final" aria-pressed="true">After review</button>
+      </div>
+      <div id="reviewScores"></div>
+      <p class="caption" id="reviewNote" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="wrap" id="failures" data-page hidden>
+  <div class="pageTop"><div class="index">Failure modes &nbsp; / &nbsp; Eight categories</div></div>
+  <h2>What did the dancers <i>flag?</i></h2>
+  <p>Choose a failure to watch an example. Both dancers flagged the selected issue, and some clips show more than one.</p>
+  <div class="duet failureStudy">
+    <div>
+      <div id="failureList" role="group" aria-label="Choose a failure mode"></div>
+      <select id="failureSelect" aria-label="Choose a failure mode"></select>
+    </div>
+    <div>
+      <div id="failureVideo"></div>
+      <div class="cues" id="failureControls">
+        <button data-rate="1">Replay <b>1×</b></button>
+        <button data-rate="0.5">Replay <b>0.5×</b></button>
+        <button id="freeze"></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="failureSource"></p>
+        <p id="failureNote"></p>
+      </div>
+      <button class="storylink" id="failureRatings">See all ratings and flags ↗</button>
+      <a class="storylink" id="failureReplay" href="#replay" hidden>See how DanceJudge scored it →</a>
+    </div>
+  </div>
+</section>
+<div class="ink" id="judge" data-page hidden><section class="wrap">
+<div class="pageTop"><div class="index">DanceJudge</div></div>
+<h2>Inside the <i>judge.</i></h2>
+<p>DanceJudge searches for a team of agents that can evaluate dance the way trained dancers do. Explore how the team took shape, then <a class="underline" id="leapReplay" href="#replay">watch it judge a leap ↓</a></p>
+<figure class="diagram programFlow" id="fig-program">
+  <figcaption><div><span>Program search and inference</span></div>
+    <a href="figures/program.svg" target="_blank" rel="noopener" aria-label="Open the DanceJudge workflow at full size">Full size ↗</a>
+  </figcaption>
+  <a class="diagramArt" href="figures/program.svg" target="_blank" rel="noopener" aria-label="Enlarge the DanceJudge workflow">
+    <span><img src="figures/program.svg" alt="GEPA revises a parent after comparing its predictions with expert judgments. Validation selects a frozen program. Two critics send evidence to a reviewer, an optional verifier checks their reports and scoring code combines the results."></span>
+    <span aria-hidden="true"><img src="figures/program.svg" alt=""></span>
+  </a>
+  <details class="verifyRules">
+    <summary>When does the verifier step in?</summary>
+    <p>After three reports, any one of these conditions triggers a fourth call.</p>
+    <ul>
+      <li>The highest and lowest ratings for overall dance quality differ by at least one point.</li>
+      <li>Ratings on any dimension span at least two points.</li>
+      <li>The agents disagree on at least two failure flags.</li>
+      <li>The mean rating for overall dance quality is between 1.4 and 2.9 inclusive, or at least 3.2.</li>
+    </ul>
+  </details>
+</figure>
+<div class="duet searchStory">
+  <div>
+    <div class="index">Reflective program search</div>
+    <h3>How did the judge <i>evolve?</i></h3>
+    <p>GEPA starts with one generalist. Each revision draws on six of 30 feedback clips. A program can become a parent by leading on a prompt group or an objective.</p>
+    <p>We select the program with the highest mean utility on 30 separate validation clips. Utility combines rating accuracy, ranking and failure detection.</p>
+  </div>
+  <div>
+    <div class="kicker">Validation utility &nbsp; / &nbsp; Select a program</div>
+    <div class="historyPlot">
+      <div class="ticks" aria-hidden="true"><span>0.86</span><span>0.84</span><span>0.82</span></div>
+      <div id="history" role="group" aria-label="Validation utility by program, axis starts at 0.82"></div>
+    </div>
+    <div id="winner" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</div>
+<div id="replay">
+<div class="index">Selected program &nbsp; / &nbsp; P8</div>
+<h3>Replay a <i>judgment.</i></h3>
+<p>Choose an agent and select a timestamp to freeze the clip midway through that interval. The agents’ observations may differ from the dancers’ judgments.</p>
+<div class="caseTools">
+  <div id="featured" role="group" aria-label="Featured evaluations">
+    <button data-clip="DV-D77D432105">Extra leg</button>
+    <button data-clip="DV-9AB58477DA">Missing arm wave</button>
+    <button data-clip="DV-8392EEE038">Three calls</button>
+  </div>
+  <select id="case" aria-label="All recorded evaluations"></select>
+</div>
+<div class="judgebody">
+  <div class="screen">
+    <div id="jvideo"></div>
+    <div class="cues" id="transport">
+      <button data-rate="1">Replay <b>1×</b></button>
+      <button data-rate=".5">Replay <b>0.5×</b></button>
+      <button id="hold">Freeze frame</button>
+    </div>
+    <p id="jprompt"></p>
+  </div>
+  <div>
+    <div id="steps" role="group" aria-label="Select an agent to read its report"></div>
+    <div id="agentReport" aria-live="polite" aria-atomic="true"></div>
+    <div id="evidence" role="group" aria-label="Jump to recorded evidence"></div>
+    <details id="moreEvidence"><summary>Full agent report</summary><div id="fullReport"></div></details>
+  </div>
+</div>
+<div id="decision"></div>
+<div class="outcome">
+<div class="index">Final ratings &nbsp; / &nbsp; 1–5</div>
+<h3>How does the evidence <i>change the score?</i></h3>
+<p>The program weights each agent’s rating by dimension, then adjusts the result using the detected failures. Select a dimension to trace the calculation.</p>
+<div id="scoreTrace">
+  <select id="scoreDim" aria-label="Trace a rating dimension"></select>
+  <div id="math" aria-live="polite"></div>
+</div>
+<div id="jscore"></div>
+</div>
+</div>
+</section></div>
+<section class="wrap" id="results" data-page hidden>
+<div class="pageTop"><div class="index">Leaderboard</div></div>
+<h2>How do the models <i>compare?</i></h2>
+<p>Compare video generators, see which evaluators agree with dancers, or explore how well each judge picks the best video from a group.</p>
+<div id="tabs" class="actions"><button class="button dark" data-tab="gen">Generators</button><button class="button" data-tab="eval">Evaluators</button><button class="button" data-tab="best">Best-of-N</button></div>
+<div class="feature" data-panel="best" hidden>
+  <div><h3>More clips to choose from</h3>
+    <p>When the pool grew from four to eight candidates, the mean expert rating of DanceJudge’s picks rose from <strong>3.45 to 3.71</strong> out of 5. Direct Rating gained 0.09 points over the same range.</p>
+    <label for="pool">Candidates per prompt &nbsp; <output id="poolSize" for="pool">8</output></label>
+    <input id="pool" type="range" min="2" max="8" step="1" value="8">
+  </div>
+  <div>
+    <div class="kicker">Mean expert rating &nbsp; / &nbsp; Ten prompts</div>
+    <div id="curve"></div>
+    <div id="curveKey" aria-live="polite"></div>
+    <p class="caption">Each point averages over all subsets of that size, then across prompts.</p>
+  </div>
+</div>
+<p class="finding" data-panel="eval" hidden>DanceJudge had the highest pairwise agreement with dancers on each of the seven dimensions in the main comparison. For overall dance quality, it reached <strong>84.67%</strong> across 300 pairs with distinct expert scores.</p>
+<div id="table"></div>
+<div data-panel="gen">
+<div class="feature">
+<div><div class="index">Technique across genres</div>
+<h3>Similar averages, different strengths</h3>
+<p>For technique recognizability, Kling and Seedance averaged <strong>4.27 and 4.28</strong> across all 30 prompts. Kling scored higher on five of six salsa prompts. Seedance led on five of six K-pop prompts.</p>
+<label>Compare performances<select id="genrePair"></select></label></div>
+<div>
+  <div class="kicker">Technique recognizability &nbsp; / &nbsp; Six clips per cell</div>
+  <div id="heatmap"></div>
+  <p class="caption">Darker shades mark higher ratings on the 1–5 scale. Underlines mark the highest mean in each genre.</p>
+</div>
+</div>
+<div id="genreExamples"></div>
+</div>
+</section>
+<div class="wrap">
+<nav class="pager" aria-label="More pages">
+  <a rel="prev" id="previousPage" hidden></a>
+  <a rel="next" id="nextPage" hidden></a>
+</nav>
+<footer class="row"><a href="#top" class="brand">DanceBench</a><a href="#explore">Video Gallery</a><a href="https://github.com/XinranSong/DanceBench#media" target="_blank" rel="noopener">Media terms ↗</a><a href="https://github.com/XinranSong/DanceBench" target="_blank" rel="noopener">GitHub ↗</a></footer>
+</div>
+</main>
+<dialog id="detail"><button id="close" aria-label="Close" class="button">×</button><div id="inside"></div></dialog>
+
+</body></html>

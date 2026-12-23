@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="752" viewBox="0 0 1240 752" role="img" aria-labelledby="title desc">
+<title id="title">DanceJudge program search and inference</title>
+<desc id="desc">GEPA uses feedback from trained dancers to revise a program and evaluates valid candidates on five validation groups. The program with the best mean validation utility is frozen. For each new clip two critics report to a reviewer, a verifier is optional, and code combines the reports into seven ratings and eight failure scores.</desc>
+<style>
+text{font:16px 'Helvetica Neue',Arial,sans-serif;fill:#faf8f2}
+.title{font:36px 'Times New Roman',Times,serif;letter-spacing:-1px}
+.head{font:24px 'Times New Roman',Times,serif;letter-spacing:-.45px}
+.em{font-style:italic;fill:#ff9b82}
+.tag{font-size:13px;letter-spacing:1.5px;font-weight:600;fill:#ff9b82}
+.sub{font-size:15px;fill:#ccc9c0}
+.note{font-size:14px;fill:#cac7be}
+.step{font:italic 21px 'Times New Roman',Times,serif;fill:#ff9b82}
+.box{fill:#2e302e;stroke:#54554f}
+.key{fill:#382d29;stroke:#d88570}
+.line,.arrow,.loop{stroke:#a7a69f;stroke-width:1.45;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.arrow{marker-end:url(#plain)}
+.loop{stroke:#ff9b82;marker-end:url(#coral);stroke-width:1.8}
+</style>
+<defs>
+  <marker id="plain" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4 1 7" stroke="#a7a69f" stroke-width="1.2" fill="none"/></marker>
+  <marker id="coral" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4 1 7" stroke="#ff9b82" stroke-width="1.2" fill="none"/></marker>
+</defs>
+<rect width="1240" height="752" fill="#272926"/>
+<path stroke="#50514d" d="M620 26V726M28 79H592M648 79H1212"/>
+<text x="28" y="54" class="title"><tspan class="em">a.</tspan> Program search</text>
+<text x="592" y="48" text-anchor="end" class="tag">GEPA</text>
+<text x="648" y="54" class="title"><tspan class="em">b.</tspan> The selected program</text>
+<text x="1212" y="48" text-anchor="end" class="tag">PER CLIP</text>
+<!-- Revision loop. The parent pool is updated by group and objective. -->
+<text x="62" y="112" class="sub">Start with a generalist. GEPA chooses one parent per round.</text>
+<path class="loop" d="M62 569H40Q28 569 28 557V190Q28 178 40 178H59"/>
+<g transform="translate(28 368) rotate(-90)">
+  <rect x="-90" y="-12" width="180" height="24" fill="#272926"/>
+  <text class="tag" text-anchor="middle" y="5">NEXT REVISION</text>
+</g>
+<rect class="box" x="62" y="135" width="240" height="109" rx="6"/>
+<text class="head" x="80" y="168"><tspan class="step">01 </tspan> Evaluate</text>
+<text class="sub" x="80" y="199">Run the parent on six</text>
+<text class="sub" x="80" y="221">clips for one prompt.</text>
+
+<path class="arrow" d="M302 189H341"/>
+<rect class="box" x="344" y="135" width="248" height="109" rx="6"/>
+<text class="head" x="361" y="168"><tspan class="step">02 </tspan> Compare</text>
+<text class="sub" x="361" y="199">Check against dancers’</text>
+<text class="sub" x="361" y="221">scores, ranks and flags.</text>
+
+<path class="arrow" d="M468 244V273"/>
+<rect class="box" x="62" y="276" width="530" height="112" rx="6"/>
+<text class="head" x="80" y="309"><tspan class="step">03 </tspan> Reflect and revise</text>
+<text class="sub" x="80" y="336">An LLM reads the code, traces and</text>
+<text class="sub" x="80" y="357">mistakes, then rewrites the roles,</text>
+<text class="sub" x="80" y="378">evidence sharing or scoring rules.</text>
+<path stroke="#555750" d="M362 293V372"/>
+<text class="tag" x="380" y="306">CHECKS</text>
+<text class="note" x="380" y="331">Distinct, permitted code</text>
+<text class="note" x="380" y="352">At most four calls</text>
+<text class="note" x="380" y="373">Successful dry run</text>
+<path class="arrow" d="M327 388V416"/>
+<rect class="box" x="62" y="419" width="530" height="105" rx="6"/>
+<text class="head" x="80" y="451"><tspan class="step">04 </tspan> Validate</text>
+<text class="sub" x="80" y="479">Five separate groups</text>
+<text class="sub" x="80" y="501">of six clips each</text>
+<g transform="translate(263 0)">
+  <text class="tag" y="447">LOSS WEIGHTS</text>
+  <rect y="462" width="120" height="10" fill="#ff9b82"/>
+  <rect x="124" y="462" width="120" height="10" fill="#e5ded1"/>
+  <rect x="248" y="462" width="60" height="10" fill="#a79076"/>
+  <text class="note" y="496">Rating 40%</text><text class="note" x="124" y="496">Ranking 40%</text><text class="note" x="308" y="496" text-anchor="end">Flags 20%</text>
+</g>
+<path class="arrow" d="M327 524V543"/>
+<rect x="62" y="546" width="530" height="65" rx="6" fill="none" stroke="#a7a69f" stroke-dasharray="4 4"/>
+<text x="80" y="572">Keep the best programs for each prompt group</text>
+<text x="80" y="593">or objective as possible parents.</text>
+<path class="loop" d="M327 611V643"/>
+<rect class="key" x="62" y="646" width="530" height="80" rx="6"/>
+<text class="head" x="80" y="678">Freeze the winner <tspan class="em">· P8</tspan></text>
+<text class="sub" x="80" y="705">Highest mean validation utility across groups</text>
+<text class="title em" text-anchor="end" x="573" y="683">0.8558</text>
+<!-- Inference has two independent critics and an explicit verifier bypass. -->
+<text class="sub" x="930" y="112" text-anchor="middle">Each agent receives the silent clip, prompt and rubric.</text>
+<path class="line" d="M930 126V138M785 138H1075"/>
+<path class="arrow" d="M1075 138V156"/>
+<path class="arrow" d="M785 138V156"/>
+<rect class="box" x="648" y="159" width="274" height="109" rx="6"/>
+<rect class="box" x="938" y="159" width="274" height="109" rx="6"/>
+<g text-anchor="middle">
+  <text class="tag" x="785" y="186">ORIGINAL SPEED</text>
+  <text class="head" x="785" y="218">Choreography Critic</text>
+  <text class="sub" x="785" y="245">Steps, style and phrasing</text>
+  <text class="tag" x="1075" y="186">SLOW MOTION</text>
+  <text class="head" x="1075" y="218">Fidelity Critic</text>
+  <text class="sub" x="1075" y="245">Anatomy, weight and artifacts</text>
+</g>
+<path class="line" d="M785 268V292H1075V268"/>
+<path class="arrow" d="M930 292V319"/>
+<rect class="box" x="648" y="322" width="564" height="82" rx="6"/>
+<text class="head" x="667" y="355">Reviewer <tspan class="em">· slow motion replay</tspan></text>
+<text class="sub" x="667" y="382">Checks both critics’ evidence without seeing their ratings.</text>
+<path class="arrow" d="M930 404V427"/>
+<path d="M930 430L1020 469 930 508 840 469Z" class="key"/>
+<text class="head" x="930" y="477" text-anchor="middle">Verify?</text>
+<path class="arrow" d="M840 469H739V643"/>
+<path class="loop" d="M1020 469H1075V507"/>
+<text class="tag" x="777" y="457">NO</text>
+<text class="tag" x="1088" y="475">YES</text>
+<text class="sub" x="752" y="548">Three</text><text class="sub" x="752" y="569">reports</text>
+<rect class="box" x="844" y="510" width="368" height="100" rx="6"/>
+<text class="head" x="863" y="541">Verifier <tspan class="em">· optional</tspan></text>
+<text class="sub" x="863" y="566">Rechecks the clip in slow motion</text>
+<text class="sub" x="863" y="588">with all ratings and flags visible.</text>
+<path class="loop" d="M1028 610V643"/>
+<text class="note" x="1042" y="632">Four reports</text>
+<rect class="key" x="648" y="646" width="564" height="80" rx="6"/>
+<text class="head" x="667" y="679">Scoring code</text>
+<text class="note" x="667" y="704">No extra model call</text>
+<path class="loop" d="M826 686H865"/>
+<text class="head" x="886" y="679">7 ratings <tspan class="em">+</tspan> 8 failure scores</text>
+<text class="note" x="886" y="704">Weight reports and adjust for failures.</text>
+</svg>
