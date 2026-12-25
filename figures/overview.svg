@@ -67,7 +67,7 @@ text{font:16px 'Helvetica Neue',Arial,sans-serif;fill:#252320}
 <text x="652" y="53" class="title">Dance<tspan dx="2" class="em">Judge</tspan></text>
 <text x="1208" y="48" text-anchor="end" class="label">AUTOMATED EVALUATION</text>
 <text x="652" y="111" class="head">Reflective program search</text>
-<text x="1208" y="109" class="note" text-anchor="end">GEPA · 8 revisions</text>
+<text x="1208" y="109" class="note" text-anchor="end">8 revisions</text>
 <path class="flow" d="M625 161H643"/>
 <text class="name" x="652" y="153">Expert feedback</text>
 <text class="note" x="652" y="175">Ratings, preferences</text><text class="note" x="652" y="194">and failure labels</text>
